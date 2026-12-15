@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kubernetes homework - Two-Tier Web Application</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 16px; color: #1a1a1a; }
+    h1 { color: #205081; }
+    button { font-size: 1rem; padding: 8px 14px; margin: 6px 6px 6px 0; cursor: pointer; }
+    pre { background: #f4f4f4; border: 1px solid #ddd; padding: 12px; border-radius: 6px; white-space: pre-wrap; word-break: break-word; }
+    .hint { color: #666; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <h1>Kubernetes homework</h1>
+  <p>A two-tier web application: this Nginx frontend proxies API calls to the Python backend.</p>
+
+  <button onclick="call('/api/message')">Get backend message</button>
+  <button onclick="call('/api/info')">Get backend info</button>
+  <button onclick="call('/api/compute?seconds=5')">Run CPU-intensive compute (5s)</button>
+
+  <p class="hint">Tip: click "Get backend info" repeatedly to see requests land on different backend Pods (the <code>hostname</code> changes).</p>
+
+  <h3>Response</h3>
+  <pre id="output">(no request yet)</pre>
+
+  <script>
+    async function call(path) {
+      const out = document.getElementById('output');
+      out.textContent = 'Loading ' + path + ' ...';
+      try {
+        const res = await fetch(path);
+        const text = await res.text();
+        try {
+          out.textContent = JSON.stringify(JSON.parse(text), null, 2);
+        } catch (_) {
+          out.textContent = text;
+        }
+      } catch (err) {
+        out.textContent = 'Request failed: ' + err;
+      }
+    }
+  </script>
+</body>
+</html>
