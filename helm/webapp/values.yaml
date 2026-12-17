@@ -5,7 +5,7 @@ python:
     pullPolicy: IfNotPresent
   replicas: 2
   containerPort: 5000
-  servicePort: PORT
+  servicePort: 8080
   resources:
     requests:
       cpu: "100m"
@@ -30,7 +30,7 @@ nginx:
     type: NodePort
     port: 80
     targetPort: 80
-    nodePort: NODEPORT
+    nodePort: 31324
   resources:
     requests:
       cpu: "50m"
